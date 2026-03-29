@@ -28,9 +28,11 @@ export function needsConversion(nameOrUri: string): boolean {
     lower.endsWith(".mp3") ||
     lower.endsWith(".aac") ||
     lower.endsWith(".m4a") ||
+    lower.endsWith(".mp4") ||
     lower.endsWith(".ogg") ||
     lower.endsWith(".opus") ||
-    lower.endsWith(".flac")
+    lower.endsWith(".flac") ||
+    lower.endsWith(".webm")
   ) {
     return false;
   }
