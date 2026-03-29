@@ -16,7 +16,8 @@
       "Bash(npm uninstall:*)",
       "Bash(vercel --yes)",
       "Bash(vercel env:*)",
-      "Bash(vercel --prod)"
+      "Bash(vercel --prod)",
+      "Bash(npm run:*)"
     ]
   }
 }
