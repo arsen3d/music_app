@@ -8,7 +8,7 @@
     "ios": "expo start --ios",
     "web": "expo start --web",
     "dev": "vercel dev",
-    "deploy": "vercel --prod --build-env EXPO_PUBLIC_GIT_HASH=$(git rev-parse --short HEAD)"
+    "deploy": "bash -c 'vercel --prod --build-env EXPO_PUBLIC_GIT_HASH=$(git rev-parse --short HEAD)'"
   },
   "dependencies": {
     "expo": "~54.0.33",
