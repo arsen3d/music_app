@@ -119,7 +119,22 @@ export default function App() {
   const pickAudio = async () => {
     try {
       const result = await DocumentPicker.getDocumentAsync({
-        type: "audio/*",
+        type: Platform.OS === "web"
+          ? ["audio/*", ".mp3", ".m4a", ".aac", ".ogg", ".flac", ".wav", ".webm", ".opus"]
+          : [
+              "audio/*",
+              "audio/mpeg",
+              "audio/mp4",
+              "audio/x-m4a",
+              "audio/aac",
+              "audio/ogg",
+              "audio/flac",
+              "audio/wav",
+              "audio/webm",
+              "com.apple.m4a-audio",
+              "public.mp3",
+              "public.audio",
+            ],
         copyToCacheDirectory: true,
       });
 
@@ -260,7 +275,7 @@ export default function App() {
                 disabled={isProcessing}
               >
                 <Text style={styles.btnOutlineText}>
-                  {audioName ? `${audioName}` : "Choose MP3 File"}
+                  {audioName ? `${audioName}` : "Choose Audio File"}
                 </Text>
               </TouchableOpacity>
               {audioName && <Text style={styles.tapHint}>Tap to change</Text>}
@@ -292,7 +307,10 @@ export default function App() {
           </>
         )}
 
-        <Text style={styles.footer}>Powered by LTX Video API</Text>
+        <Text style={styles.footer}>
+          Powered by LTX Video API
+          {process.env.EXPO_PUBLIC_GIT_HASH ? ` · ${process.env.EXPO_PUBLIC_GIT_HASH}` : ""}
+        </Text>
       </ScrollView>
     </SafeAreaView>
   );
