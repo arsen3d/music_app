@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:docs.ltx.video)",
+      "Bash(npx create-expo-app@latest . --template blank-typescript)",
+      "Read(//c/Users/arsen/repos/**)",
+      "Bash(npx create-expo-app@latest music_app_temp --template blank-typescript)",
+      "Bash(cp -r C:/Users/arsen/repos/music_app_temp/* C:/Users/arsen/repos/music_app/)",
+      "Bash(cp C:/Users/arsen/repos/music_app_temp/.gitignore C:/Users/arsen/repos/music_app/)",
+      "Bash(npx expo:*)",
+      "Bash(npx tsc:*)",
+      "Bash(node -e \"const fs = require\\(''''expo-file-system''''\\); console.log\\(Object.keys\\(fs\\)\\)\")",
+      "Bash(npm install:*)",
+      "Bash(npm list:*)",
+      "Bash(vercel --version)",
+      "Bash(npm uninstall:*)"
+    ]
+  }
+}

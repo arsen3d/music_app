@@ -1,0 +1,17 @@
+{
+  "buildCommand": "npx expo export --platform web",
+  "outputDirectory": "dist",
+  "framework": null,
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api/$1" },
+    { "source": "/((?!api|_expo|favicon).*)", "destination": "/index.html" }
+  ],
+  "functions": {
+    "api/generate.ts": {
+      "maxDuration": 300
+    },
+    "api/upload-file.ts": {
+      "maxDuration": 60
+    }
+  }
+}
